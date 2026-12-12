@@ -160,7 +160,8 @@ runs:
         # Extract Roc
         echo "Extracting Roc..."
         if [[ "$ASSET_EXT" == "zip" ]]; then
-          unzip -q "$ARCHIVE"
+          # GitHub's Windows runner images ship 7-Zip but not necessarily unzip.
+          7z x -y -bso0 -bsp0 "$ARCHIVE"
         else
           tar -xzf "$ARCHIVE"
         fi
